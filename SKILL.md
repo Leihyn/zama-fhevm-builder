@@ -36,17 +36,19 @@ Wait for answers. The version question matters because `^0.11.x` introduced ACL 
 
 Read these BEFORE writing a single line of Solidity. They are the source of truth for this skill — the rest of the workflow depends on internalizing them.
 
-**Always read first (all six):**
+**Always read first (in this order):**
 
-1. `references/fhe-types.md` — `euint8/16/32/64/128/256`, `ebool`, `eaddress`. Range vs gas tradeoffs, when to upcast, decimal scaling for monetary values.
-2. `references/fhe-operations.md` — arithmetic, comparison, conditional select, casting. The full primitive surface and which operations are gas-prohibitive at scale.
-3. `references/acl-and-allow.md` — **the #1 source of bugs.** `FHE.allow`, `allowThis`, `allowTransient`, `makePubliclyDecryptable`. ACL is mandatory on every persisted ciphertext or downstream functions cannot decrypt.
-4. `references/input-proofs.md` — `externalEuint*` → `euint*` via `FHE.fromExternal`. Browser-side encryption with `@zama-fhe/relayer-sdk`, ZK proof flow, relayer failure modes.
-5. `references/decryption-patterns.md` — three patterns: public decryption (`makePubliclyDecryptable`), user self-decryption (`allow` + SDK `userDecrypt*`), gateway oracle async (`requestDecryption` + callback).
-6. `references/anti-patterns.md` — fifteen footguns you will hit if you write FHE from scratch: branching on plaintext after FHE.eq, missing `allowThis` on storage handles, chained `FHE.select` gas blowups, `ERC-20 allowance` leakage, etc. **Read this last because it makes the other references actionable.**
+1. `references/fhevm-architecture.md` — the four-layer pipeline (browser, relayer, contract, coprocessor, gateway). What "encrypted" actually means here and what your contract can / cannot do. Read this if you've never written fhEVM code.
+2. `references/fhe-types.md` — `euint8/16/32/64/128/256`, `ebool`, `eaddress`. Range vs gas tradeoffs, when to upcast, decimal scaling for monetary values.
+3. `references/fhe-operations.md` — arithmetic, comparison, conditional select, casting. The full primitive surface and which operations are gas-prohibitive at scale.
+4. `references/acl-and-allow.md` — **the #1 source of bugs.** `FHE.allow`, `allowThis`, `allowTransient`, `makePubliclyDecryptable`. ACL is mandatory on every persisted ciphertext or downstream functions cannot decrypt.
+5. `references/input-proofs.md` — `externalEuint*` → `euint*` via `FHE.fromExternal`. Browser-side encryption with `@zama-fhe/relayer-sdk`, ZK proof flow, relayer failure modes.
+6. `references/decryption-patterns.md` — three patterns: public decryption (`makePubliclyDecryptable`), user self-decryption (`allow` + SDK `userDecrypt*`), gateway oracle async (`requestDecryption` + callback).
+7. `references/anti-patterns.md` — fifteen footguns you will hit if you write FHE from scratch: branching on plaintext after FHE.eq, missing `allowThis` on storage handles, chained `FHE.select` gas blowups, `ERC-20 allowance` leakage, etc. **Read this last because it makes the other references actionable.**
 
 **Then load only what's relevant:**
 
+- If setting up a fresh project → `references/hardhat-setup.md` (step-by-step Hardhat init + dependencies)
 - If frontend integration → `references/frontend-integration.md`
 - If writing tests → `references/testing.md`
 

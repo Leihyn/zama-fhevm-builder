@@ -132,7 +132,7 @@ Plus three end-to-end worked examples (counter, auction, token) and three canoni
 
 ## Provenance
 
-This skill is grounded in production fhEVM code, not paraphrased docs. Every pattern is extracted from VeilBid (https://github.com/Leihyn/cipherpool) — a deployed Sepolia contract using 14 FHE primitives, ERC-7984 settlement, two-pass tournament resolution, and selective regulator decryption. The 27-passing-test suite is the validation surface for the patterns this skill produces.
+This skill is grounded in production fhEVM code, not paraphrased docs. Every pattern is extracted from VeilBid (https://github.com/Leihyn/veilbid) — a deployed Sepolia contract using 14 FHE primitives, ERC-7984 settlement, two-pass tournament resolution, and selective regulator decryption. The 27-passing-test suite is the validation surface for the patterns this skill produces.
 
 ## License
 

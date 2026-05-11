@@ -2,7 +2,7 @@
 
 The canonical complex fhEVM example. A two-pass FHE auction that finds the encrypted maximum, excludes the winner, finds the encrypted second price, and settles via ERC-7984 confidential transfers.
 
-The reference implementation is **VeilBid** — a Zama Builder Track project deployed on Sepolia. See `https://github.com/Leihyn/cipherpool` for the full source. This file extracts the fhEVM patterns that any complex confidential-clearing contract reuses.
+The reference implementation is **VeilBid** — a Zama Builder Track project deployed on Sepolia. See `https://github.com/Leihyn/veilbid` for the full source. This file extracts the fhEVM patterns that any complex confidential-clearing contract reuses.
 
 ## What it teaches
 
